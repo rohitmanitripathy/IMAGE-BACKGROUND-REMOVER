@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Background Remover</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Project History</h2>
+    <div id="historyList">
+        <p id="emptyMsg">No processed images</p>
+    </div>
+</div>
+
+<div class="main-content">
+    <div class="container">
+
+        <!-- Upload Card -->
+        <div class="card active" id="addCard">
+            <h1>IMAGE Background<span class="accent">REMOVER</span></h1>
+            <p class="subtitle">Professional grade background removal.</p>
+
+            <div class="upload-box" onclick="document.getElementById('fileInput').click()">
+                <p class="cloud">☁️</p>
+                <p>Click to select image</p>
+            </div>
+
+            <input type="file" id="fileInput" accept="image/*">
+        </div>
+
+        <!-- Download / Edit Card -->
+        <div class="card" id="downloadCard">
+
+            <div class="preview-wrapper checkerboard">
+                <div id="bg-layer"></div>
+                <img id="orig-overlay">
+                <img id="result-img">
+            </div>
+
+            <div class="controls-grid">
+                <div class="color-dot checkerboard" onclick="updateBG('transparent')"></div>
+                <div class="color-dot white" onclick="updateBG('white')"></div>
+                <div class="color-dot red" onclick="updateBG('#ef4444')"></div>
+                <div class="color-dot green" onclick="updateBG('#22c55e')"></div>
+                <div class="color-dot blue" onclick="updateBG('#3b82f6')"></div>
+                <div class="color-dot black" onclick="updateBG('#000000')"></div>
+
+                <button class="btn btn-sec" id="compareBtn">Hold to Compare</button>
+            </div>
+
+            <div class="bottom-actions">
+                <button onclick="location.reload()" class="btn btn-sec">← New</button>
+                <a id="downloadHref" class="btn" download="ai-edit.png">Download</a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- JS -->
+<script src="script.js"></script>
+</body>
+</html>
